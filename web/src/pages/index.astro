@@ -8,55 +8,62 @@ const r = loadReading();
 const hist = loadHistory();
 const updated = r.ts ? new Date(r.ts).toUTCString() : 'awaiting first run';
 const zoneColor =
-  r.value < 30 ? 'var(--fear)' : r.value < 50 ? 'var(--fear-soft)' : r.value < 70 ? 'var(--greed-soft)' : 'var(--greed)';
+  r.value < 30
+    ? 'var(--zone-fear)'
+    : r.value < 50
+      ? 'var(--zone-fear-soft)'
+      : r.value < 70
+        ? 'var(--zone-greed-soft)'
+        : 'var(--zone-greed)';
 const fmt = (n: number | null) => (n === null ? '—' : Intl.NumberFormat('en-IN').format(n));
 ---
 
 <Base>
-  <header class="top wrap">
-    <span class="kicker">Tickertape · India</span>
-    <h1>Market Mood Index</h1>
-    <p class="sub">The 0–100 fear &amp; greed gauge for Indian equities. Read hourly, straight from the source.</p>
-  </header>
+  <article class="min-w-0">
+    <div class="space-y-2">
+      <p class="text-sm text-muted-foreground">Tickertape · India</p>
+      <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Market Mood Index</h1>
+      <p class="text-lg text-muted-foreground">
+        The 0 to 100 fear and greed gauge for Indian equities. Read hourly, straight from the source.
+      </p>
+    </div>
 
-  <main class="wrap">
-    <section class="dial-card">
+    <section id="gauge" class="mt-6 scroll-mt-4 rounded-lg border bg-card p-6 text-center">
       <Gauge value={r.value} zone={r.zone} />
-      <div class="dial-value" style={`color:${zoneColor}`}>{r.value.toFixed(1)}</div>
-      <div class="dial-zone" style={`color:${zoneColor}`}>{r.zone}</div>
-      {r.summary && <p class="dial-take">{r.summary}</p>}
-      <div class="factors">
-        {r.nifty !== null && <span>Nifty <b>{fmt(r.nifty)}</b></span>}
-        {r.vix !== null && <span>VIX chg <b>{r.vix}</b></span>}
-        {r.fii !== null && <span>FII <b>{fmt(r.fii)}</b></span>}
-        {r.raw !== null && <span>raw <b>{r.raw}</b></span>}
-      </div>
+      <p class="num mt-2 text-6xl font-bold leading-none" style={`color:${zoneColor}`}>{r.value.toFixed(1)}</p>
+      <p class="mt-2 text-lg font-semibold uppercase tracking-wide" style={`color:${zoneColor}`}>{r.zone}</p>
+      {r.summary && <p class="mx-auto mt-3 max-w-prose text-muted-foreground">{r.summary}</p>}
+      <p class="num mt-4 flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm text-muted-foreground">
+        {r.nifty !== null && <span>Nifty <b class="text-foreground">{fmt(r.nifty)}</b></span>}
+        {r.vix !== null && <span>VIX change <b class="text-foreground">{r.vix}</b></span>}
+        {r.fii !== null && <span>FII <b class="text-foreground">{fmt(r.fii)}</b></span>}
+        {r.raw !== null && <span>Raw <b class="text-foreground">{r.raw}</b></span>}
+      </p>
     </section>
 
     {r.comparisons.length > 0 && (
-      <section class="grid">
-        {r.comparisons.map((c) => (
-          <div class="cell">
-            <div class="lab">{c.label}</div>
-            <div class="val">{c.value?.toFixed(1) ?? '—'}</div>
-            <div class="zn">{c.zone}</div>
-          </div>
-        ))}
+      <section id="compare" class="mt-8 scroll-mt-4">
+        <h2 class="text-xl font-semibold">Compare</h2>
+        <ul class="mt-3 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr))]">
+          {r.comparisons.map((c) => (
+            <li class="rounded-lg border bg-card p-4">
+              <p class="text-sm text-muted-foreground">{c.label}</p>
+              <p class="num mt-1 text-2xl font-semibold">{c.value?.toFixed(1) ?? '—'}</p>
+              <p class="mt-1 text-sm text-muted-foreground">{c.zone}</p>
+            </li>
+          ))}
+        </ul>
       </section>
     )}
 
-    <section class="spark-card">
-      <h2>Intraday history</h2>
-      <Sparkline points={hist} />
+    <section id="history" class="mt-8 scroll-mt-4">
+      <h2 class="text-xl font-semibold">Intraday history</h2>
+      <div class="mt-3 rounded-lg border bg-card p-4">
+        <Sparkline points={hist} />
+      </div>
     </section>
 
-    <p class="updated">Source: {r.source || '—'} · updated {updated}</p>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      Not investment advice. MMI is a sentiment gauge, not a trade signal.
-      Data from Tickertape · <a href="https://oriz.in">oriz.in</a>
-    </div>
-  </footer>
+    <p class="num mt-8 text-sm text-muted-foreground">Source: {r.source || '—'} · updated {updated}</p>
+    <p class="mt-2 text-sm text-muted-foreground">Not investment advice. MMI is a sentiment gauge, not a trade signal.</p>
+  </article>
 </Base>

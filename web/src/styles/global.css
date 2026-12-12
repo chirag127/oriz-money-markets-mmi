@@ -1,0 +1,19 @@
+@import '@chirag127/oriz-design/globals.css';
+@source '../../node_modules/@chirag127/oriz-shell/src';
+
+html { font-size: 18px; }
+body { font-family: var(--font-sans); line-height: 1.6; }
+.num { font-variant-numeric: tabular-nums; }
+
+:root {
+  --zone-fear: #dc2626;
+  --zone-fear-soft: #ea580c;
+  --zone-greed-soft: #65a30d;
+  --zone-greed: #059669;
+}
+.dark {
+  --zone-fear: #ff6b78;
+  --zone-fear-soft: #ff9a6c;
+  --zone-greed-soft: #a3e635;
+  --zone-greed: #34e3b0;
+}

@@ -29,14 +29,14 @@ if (points.length > 1) {
   <svg viewBox={`0 0 ${W} ${H}`} width="100%" height={H} preserveAspectRatio="none" aria-label="MMI history">
     <defs>
       <linearGradient id="sparkFill" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#f5c451" stop-opacity="0.28" />
-        <stop offset="100%" stop-color="#f5c451" stop-opacity="0" />
+        <stop offset="0%" style="stop-color:var(--primary)" stop-opacity="0.25" />
+        <stop offset="100%" style="stop-color:var(--primary)" stop-opacity="0" />
       </linearGradient>
     </defs>
     <path d={area} fill="url(#sparkFill)" />
-    <path d={path} fill="none" stroke="#f5c451" stroke-width="2" stroke-linejoin="round" />
-    {last && <circle cx={last.x} cy={last.y} r="3.5" fill="#f5c451" />}
+    <path d={path} fill="none" style="stroke:var(--primary)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+    {last && <circle cx={last.x} cy={last.y} r="3.5" style="fill:var(--primary)" />}
   </svg>
 ) : (
-  <p style="color:var(--dim);font-size:13px;margin:0">History builds as the tracker runs each hour.</p>
+  <p class="text-sm text-muted-foreground">History builds as the tracker runs each hour.</p>
 )}
