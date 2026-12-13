@@ -2,7 +2,7 @@
   "source": "tickertape",
   "value": 61.19,
   "zone": "Greed",
-  "ts": "2026-12-12T23:22:21+00:00",
+  "ts": "2026-12-13T23:03:45+00:00",
   "source_date": "2026-12-11T14:20:00.990Z",
   "raw": 58.49,
   "nifty": 25921.8,
@@ -34,5 +34,5 @@
       "date": "2025-12-04T00:00:00.000Z"
     }
   ],
-  "summary": "Indian Tickertape Market Mood Index is 61.2 (Greed), down from 71 yesterday, 75 last week, and 78 last month; Nifty 25,921.8, India VIX down 14.85%."
+  "summary": "Tickertape MMI at 61.2 is in Greed, down from 71 yesterday, 75 last week and 78 last month, with India VIX down 14.85%."
 }
