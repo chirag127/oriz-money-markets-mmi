@@ -66,7 +66,7 @@ src/mmi_watch/
   notify/channels.py  # Telegram + ntfy notifiers
   util.py             # logging, zone helpers
 data/                 # latest.json + history/<date>.json  (git-as-DB)
-web/                  # Astro dial site → mmi.oriz.in
+site/                 # Astro dial site → mmi.oriz.in
 tests/                # pytest
 .github/workflows/    # ci.yml (build) + scrape.yml (hourly cron)
 ```
@@ -77,7 +77,7 @@ tests/                # pytest
 pip install -e ".[dev]"
 python -m mmi_watch --data data --no-notify   # read + classify + commentary
 pytest -q                                     # tests
-cd web && npm install && npm run build        # build the site (use npm, not pnpm)
+cd site && npm install && npm run build        # build the site (use npm, not pnpm)
 ```
 
 CLI flags: `--no-llm`, `--no-notify`, `--iterations N`, `--interval S`, `-v`.
