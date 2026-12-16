@@ -1,12 +1,12 @@
 {
   "source": "tickertape",
-  "value": 54.33,
+  "value": 55.01,
   "zone": "Greed",
-  "ts": "2026-12-15T04:01:18+00:00",
-  "source_date": "2026-12-15T04:00:00.379Z",
-  "raw": 60.33,
-  "nifty": 25965.8,
-  "vix": -14.63,
+  "ts": "2026-12-16T03:08:19+00:00",
+  "source_date": "2026-12-15T14:20:00.708Z",
+  "raw": 61.69,
+  "nifty": 25900.6,
+  "vix": -14.25,
   "fii": -86149,
   "comparisons": [
     {
@@ -34,5 +34,5 @@
       "date": "2025-12-08T00:00:00.000Z"
     }
   ],
-  "summary": "The Tickertape MMI at 54.3 shows mild greed, down sharply from 82 last month and 69 last week, broadly stable versus yesterday."
+  "summary": "MMI reads 55 (Greed), easing from 69 last week and 82 last month as VIX drops 14.25%."
 }
