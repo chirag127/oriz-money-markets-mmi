@@ -1,38 +1,38 @@
 {
   "source": "tickertape",
-  "value": 51.84,
+  "value": 55.7,
   "zone": "Greed",
-  "ts": "2026-12-17T14:36:02+00:00",
-  "source_date": "2026-12-17T14:20:01.246Z",
-  "raw": 51.63,
-  "nifty": 25660.25,
-  "vix": -14.16,
-  "fii": -95753,
+  "ts": "2026-12-18T14:16:58+00:00",
+  "source_date": "2026-12-18T10:27:00.348Z",
+  "raw": 59.76,
+  "nifty": 25728.55,
+  "vix": -13.39,
+  "fii": -98193,
   "comparisons": [
     {
       "label": "Yesterday",
-      "value": 56.87,
+      "value": 51.84,
       "zone": "Greed",
-      "date": "2026-12-16T00:00:00.000Z"
+      "date": "2026-12-17T00:00:00.000Z"
     },
     {
       "label": "Last week",
-      "value": 70.57,
-      "zone": "Extreme Greed",
-      "date": "2026-12-10T00:00:00.000Z"
+      "value": 61.19,
+      "zone": "Greed",
+      "date": "2026-12-11T00:00:00.000Z"
     },
     {
       "label": "Last month",
-      "value": 76.34,
+      "value": 76.59,
       "zone": "Extreme Greed",
-      "date": "2026-11-16T00:00:00.000Z"
+      "date": "2026-11-17T00:00:00.000Z"
     },
     {
       "label": "Last year",
-      "value": 34.97,
+      "value": 36.28,
       "zone": "Fear",
-      "date": "2025-12-10T00:00:00.000Z"
+      "date": "2025-12-11T00:00:00.000Z"
     }
   ],
-  "summary": "MMI at 51.8 (Greed) has cooled from 76 last month; Nifty is at 25,660.25 and VIX is down 14.16%."
+  "summary": "MMI edges into Greed at 55.7, up from 52 daily but below 61 weekly and 77 monthly."
 }
